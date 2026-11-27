@@ -1,0 +1,48 @@
+{
+  "name": "session-stats",
+  "version": "1.0.4",
+  "description": "Side-pane panel for the current ZCode conversation: turns, steps, decode tok/s, tokens, cache hit, context share, subagents, tools and todos.",
+  "author": {
+    "name": "Swirlxx"
+  },
+  "license": "MIT",
+  "skills": "./skills",
+  "commands": "./commands",
+  "mcpServers": {
+    "session-stats-ui": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/scripts/ui-server.mjs"
+      ],
+      "cwd": "${ZCODE_PROJECT_DIR}",
+      "env": {
+        "SS_DATA_DIR": "${ZCODE_PLUGIN_DATA}",
+        "SS_WORKSPACE": "${ZCODE_PROJECT_DIR}",
+        "SS_CONTEXT_WINDOW": "${user_config.context_window}"
+      }
+    }
+  },
+  "userConfig": {
+    "context_window": {
+      "type": "string",
+      "default": "",
+      "description": "上下文窗口大小（token）。留空则按历史用量自动推断。"
+    }
+  },
+  "ui": {
+    "surfaces": [
+      {
+        "id": "session-stats",
+        "title": {
+          "zh-CN": "对话状态",
+          "en-US": "Session Stats"
+        },
+        "icon": "activity",
+        "server": "session-stats-ui",
+        "resourceUri": "ui://session-stats/panel.html",
+        "availability": "session"
+      }
+    ]
+  }
+}

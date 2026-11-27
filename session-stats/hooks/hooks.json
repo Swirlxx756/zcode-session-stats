@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "node \"${ZCODE_PLUGIN_ROOT}/hooks/track.mjs\"", "async": true, "timeoutMs": 3000, "onError": "allow" } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"${ZCODE_PLUGIN_ROOT}/hooks/track.mjs\"", "async": true, "timeoutMs": 3000, "onError": "allow" } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "node \"${ZCODE_PLUGIN_ROOT}/hooks/track.mjs\"", "async": true, "timeoutMs": 3000, "onError": "allow" } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "node \"${ZCODE_PLUGIN_ROOT}/hooks/track.mjs\"", "async": true, "timeoutMs": 3000, "onError": "allow" } ] }
+    ],
+    "PostToolUseFailure": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "node \"${ZCODE_PLUGIN_ROOT}/hooks/track.mjs\"", "async": true, "timeoutMs": 3000, "onError": "allow" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node \"${ZCODE_PLUGIN_ROOT}/hooks/track.mjs\"", "async": true, "timeoutMs": 3000, "onError": "allow" } ] }
+    ]
+  }
+}
